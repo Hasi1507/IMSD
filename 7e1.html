@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>String Object Example</title>
+  <style>
+    body {
+      font-family: "Times New Roman", serif;
+      margin: 40px;
+    }
+    h1 {
+      color: black;
+    }
+    h2 {
+      color: #000000;
+    }
+    b {
+      font-weight: bold;
+    }
+    p {
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>24B11CS139</h1>
+  <h2>JavaScript String Object Example</h2>
+
+  <p id="output"></p>
+
+  <script>
+    let str = "   Hello JavaScript World!   ";
+    let original = str;
+    let trimmed = str.trim();
+
+    let result = "";
+    result += "<b>Original String:</b> " + original + "<br>";
+    result += "<b>Length:</b> " + original.length + "<br>";
+    result += "<b>Uppercase:</b> " + trimmed.toUpperCase() + "<br>";
+    result += "<b>Lowercase:</b> " + trimmed.toLowerCase() + "<br>";
+    result += "<b>Trimmed:</b> " + trimmed + "<br>";
+    result += "<b>Sliced(6,16):</b> " + trimmed.slice(6,16) + "<br>";
+    result += "<b>Replaced:</b> " + trimmed.replace("World", "Programmers") + "<br>";
+    result += "<b>Character at 7:</b> " + trimmed.charAt(7) + "<br>";
+    result += "<b>Index of 'JavaScript':</b> " + trimmed.indexOf("JavaScript") + "<br>";
+    result += "<b>Splitted:</b> " + trimmed.split(" ").join(", ") + "<br>";
+
+    document.getElementById("output").innerHTML = result;
+  </script>
+
+</body>
+</html>

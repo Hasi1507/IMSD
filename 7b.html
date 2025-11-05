@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Window Object Example</title>
+  <style>
+    body {
+      font-family: "Times New Roman", serif;
+      margin: 40px;
+    }
+    h1 {
+      font-weight: bold;
+      font-size: 28px;
+    }
+    h2 {
+      font-weight: bold;
+      font-size: 24px;
+    }
+    button {
+      margin: 5px;
+      padding: 5px 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    p {
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>24B11CS139</h1>
+  <h2>Window Demo</h2>
+
+  <button onclick="showWindowInfo()">show Window Info</button>
+  <button onclick="openNewWindow()">Open New Window</button>
+  <button onclick="closeNewWindow()">Close New Window</button>
+
+  <p id="info"></p>
+
+  <script>
+    let newWin;
+
+    function showWindowInfo() {
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let url = window.location.href;
+      document.getElementById("info").innerHTML =
+        "Window Width: " + width + "px<br>" +
+        "Window Height: " + height + "px<br>" +
+        "Current URL: " + url;
+    }
+
+    function openNewWindow() {
+      newWin = window.open("", "NewWindow", "width=400,height=300");
+      newWin.document.write("<h3>This is a new window</h3>");
+    }
+
+    function closeNewWindow() {
+      if (newWin && !newWin.closed) {
+        newWin.close();
+      }
+    }
+  </script>
+
+</body>
+</html>
